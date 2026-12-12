@@ -27,6 +27,55 @@ async function copiar(texto) {
 }
 
 const posicao = (n) => `${n}.º`
+const numeroBonito = (n) => n.replace(/\D/g, '').replace(/(\d{3})(?=\d)/g, '$1 ')
+
+function LinhaCopiar({ rotulo, mostrar, copiarTexto }) {
+  const [ok, setOk] = useState(false)
+  return (
+    <motion.button
+      whileTap={{ scale: 0.97 }}
+      onClick={async () => {
+        if (await copiar(copiarTexto)) {
+          sons.sucesso()
+          setOk(true)
+          setTimeout(() => setOk(false), 1800)
+        }
+      }}
+      className="flex w-full items-center justify-between rounded-xl bg-black/50 px-4 py-3 text-left transition hover:bg-black/70"
+    >
+      <span>
+        <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40">{rotulo}</span>
+        <span className="font-cine text-2xl tracking-wide tabular-nums text-white">{mostrar}</span>
+      </span>
+      <span className={`text-xs font-bold uppercase tracking-wider ${ok ? 'text-emerald-400' : 'text-sangue'}`}>
+        {ok ? 'Copiado' : 'Copiar'}
+      </span>
+    </motion.button>
+  )
+}
+
+function CartaoMBWay({ numero, valor, pagador }) {
+  return (
+    <motion.div
+      {...entrar(1.0)}
+      className="mt-6 rounded-2xl border border-sangue/50 bg-zinc-950/85 p-4 shadow-[0_0_40px_rgba(255,42,42,0.15)] backdrop-blur-sm"
+    >
+      <div className="mb-3 flex items-baseline justify-between">
+        <h3 className="font-cine text-2xl uppercase tracking-wide text-white">Paga por MB WAY</h3>
+        <span className="text-xs font-semibold uppercase tracking-wider text-white/40">para o {pagador}</span>
+      </div>
+      <div className="space-y-2">
+        <LinhaCopiar rotulo="Número" mostrar={numeroBonito(numero)} copiarTexto={numero.replace(/\D/g, '')} />
+        <LinhaCopiar
+          rotulo="Valor"
+          mostrar={euros(valor)}
+          copiarTexto={valor.toLocaleString('pt-PT', { minimumFractionDigits: 2 })}
+        />
+      </div>
+      <p className="mt-3 text-center text-xs text-white/40">App MB WAY → Enviar dinheiro → cola o número e o valor</p>
+    </motion.div>
+  )
+}
 
 export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, onTrocar }) {
   const [copiado, setCopiado] = useState(false)
@@ -50,7 +99,7 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
       '',
       ...conta.pessoas.filter((p) => p.nome !== jantar.pagador).map((p) => `• ${p.nome}: ${euros(p.valor)}`),
       ...jantar.jaPagos.map((p) => `• ${p.nome}: já pagou ✅`),
-      mbway && `\nMB WAY: ${mbway}`,
+      mbway && `\nMB WAY: ${numeroBonito(mbway)}`,
       iban && `${mbway ? '' : '\n'}IBAN: ${iban}`,
     ]
       .filter(Boolean)
@@ -63,7 +112,7 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
     mensagem = jantar.mensagens[pessoa.nome]
     texto = [
       `${jantar.titulo}: devo ${euros(pessoa.valor)} ao ${jantar.pagador}.`,
-      mbway && `MB WAY: ${mbway}`,
+      mbway && `MB WAY: ${numeroBonito(mbway)}`,
       iban && `IBAN: ${iban}`,
     ]
       .filter(Boolean)
@@ -120,6 +169,8 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
         {mensagem}
       </motion.blockquote>
 
+      {pessoa && !ePagador && mbway && <CartaoMBWay numero={mbway} valor={pessoa.valor} pagador={jantar.pagador} />}
+
       {pessoa && (
         <motion.div {...entrar(1.1)} className="mt-6 space-y-3">
           <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-white/40">O cadastro</h3>
@@ -162,7 +213,7 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
       )}
 
       <motion.div {...entrar(1.6)} className="mt-8 space-y-3">
-        {texto && (
+        {texto && (ePagador || !mbway) && (
           <motion.button
             whileTap={{ scale: 0.97 }}
             onClick={onCopiar}

@@ -20,9 +20,9 @@ export const jantar = {
   // Quem pagou a fatura inteira e vai receber as transferências.
   pagador: 'Marce',
 
-  // Dados de pagamento que vão no texto copiado. Deixa vazio o que não quiseres mostrar.
+  // Dados de pagamento. Com `mbway` preenchido, cada devedor vê o cartão MB WAY.
   pagamento: {
-    mbway: '',
+    mbway: '962077982',
     iban: '',
   },
 
