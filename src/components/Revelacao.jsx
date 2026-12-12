@@ -77,18 +77,13 @@ function CartaoMBWay({ numero, valor, pagador }) {
   )
 }
 
-export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, onTrocar }) {
+export default function Revelacao({ jantar, conta, pessoa, onRepetir, onTrocar }) {
   const [copiado, setCopiado] = useState(false)
   const ePagador = pessoa?.nome === jantar.pagador
   const { mbway, iban } = jantar.pagamento
 
   let titulo, valor, subtitulo, mensagem, texto
-  if (jaPago) {
-    titulo = 'Absolvida'
-    valor = 0
-    subtitulo = `Já pagaste ${euros(jaPago.valor)} (${jaPago.oQue.toLowerCase()})`
-    mensagem = jaPago.mensagem
-  } else if (ePagador) {
+  if (ePagador) {
     titulo = 'A tua parte'
     valor = pessoa.valor
     subtitulo = `E tens ${euros(conta.aReceber)} a receber`
@@ -98,7 +93,6 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
       `Fatura: ${euros(conta.totalFatura)} (paga pelo ${jantar.pagador})`,
       '',
       ...conta.pessoas.filter((p) => p.nome !== jantar.pagador).map((p) => `• ${p.nome}: ${euros(p.valor)}`),
-      ...jantar.jaPagos.map((p) => `• ${p.nome}: já pagou ✅`),
       mbway && `\nMB WAY: ${numeroBonito(mbway)}`,
       iban && `${mbway ? '' : '\n'}IBAN: ${iban}`,
     ]
@@ -134,7 +128,7 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
         initial={{ opacity: 1 }}
         animate={{ opacity: 0 }}
         transition={{ duration: 0.9 }}
-        className={`pointer-events-none fixed inset-0 z-30 ${jaPago ? 'bg-emerald-300' : 'bg-sangue'} mix-blend-screen`}
+        className={`pointer-events-none fixed inset-0 z-30 bg-sangue mix-blend-screen`}
       />
 
       <div className="text-center">
@@ -142,17 +136,15 @@ export default function Revelacao({ jantar, conta, pessoa, jaPago, onRepetir, on
           initial={{ opacity: 0, scale: 3 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-          className={`font-cine text-4xl uppercase tracking-wide ${jaPago ? 'text-emerald-400' : 'text-white'}`}
+          className={`font-cine text-4xl uppercase tracking-wide text-white`}
         >
-          {pessoa?.nome || jaPago.nome}, {titulo.toLowerCase()}
+          {pessoa.nome}, {titulo.toLowerCase()}
         </motion.p>
         <motion.div
           initial={{ opacity: 0, scale: 0.4, rotate: -6 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.1 }}
-          className={`font-cine mt-1 whitespace-nowrap text-[clamp(4rem,22vw,8rem)] tabular-nums leading-none ${
-            jaPago ? 'text-emerald-400' : 'brilho-sangue text-sangue'
-          }`}
+          className={`font-cine mt-1 whitespace-nowrap text-[clamp(4rem,22vw,8rem)] tabular-nums leading-none brilho-sangue text-sangue`}
         >
           {euros(valor)}
         </motion.div>

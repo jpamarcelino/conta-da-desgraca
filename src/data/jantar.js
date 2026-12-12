@@ -29,16 +29,8 @@ export const jantar = {
   // Ordem em que os nomes aparecem no ecrã inicial.
   participantes: OITO,
 
-  // Quem já acertou contas à parte (entra na fatura, mas fica fora da divisão).
-  jaPagos: [
-    {
-      nome: 'Dori',
-      valor: 10,
-      oQue: 'Pica-pau',
-      mensagem:
-        'Pagaste o teu pica-pau antes de alguém pedir. És oficialmente a única adulta funcional deste jantar. Podes ir embora com dignidade.',
-    },
-  ],
+  // Valores da fatura pagos à parte, fora da divisão (não aparecem na app).
+  pagoAParte: [{ descricao: 'Pica-pau pago à parte', valor: 10 }],
 
   // Categorias da discriminação (a ordem conta).
   categorias: {
@@ -94,7 +86,7 @@ export const jantar = {
     'A dividir o pão por oito com precisão cirúrgica…',
     'A calcular o impacto dos matrecos no PIB…',
     'A avisar o teu banco para se sentar…',
-    'A pedir à Dori que não se ria…',
+    'A procurar o recibo dos matrecos…',
     'A arredondar ao cêntimo. Sem misericórdia.',
     'A rever as imagens dos shots. Frame a frame.',
   ],

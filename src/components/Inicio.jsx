@@ -4,7 +4,7 @@ import { sons } from '../lib/som.js'
 
 const sair = { opacity: 0, scale: 1.08, filter: 'blur(8px)', transition: { duration: 0.4 } }
 
-export default function Inicio({ nomes, jaPagos, escolhido, onEscolher, onComecar, totalFatura }) {
+export default function Inicio({ nomes, escolhido, onEscolher, onComecar, totalFatura }) {
   return (
     <motion.section exit={sair} className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col justify-center py-10">
@@ -51,11 +51,10 @@ export default function Inicio({ nomes, jaPagos, escolhido, onEscolher, onComeca
           initial="h"
           animate="v"
           variants={{ v: { transition: { staggerChildren: 0.05, delayChildren: 1.3 } } }}
-          className="mt-5 grid grid-cols-3 gap-2.5"
+          className="mt-5 grid grid-cols-4 gap-2"
         >
           {nomes.map((nome) => {
             const ativo = escolhido === nome
-            const pago = jaPagos.some((p) => p.nome === nome)
             return (
               <motion.button
                 key={nome}
@@ -65,18 +64,13 @@ export default function Inicio({ nomes, jaPagos, escolhido, onEscolher, onComeca
                   sons.clique()
                   onEscolher(nome)
                 }}
-                className={`relative rounded-xl border px-2 py-3.5 text-[15px] font-semibold transition-colors ${
+                className={`relative rounded-xl border px-1 py-3.5 text-[14px] font-semibold transition-colors ${
                   ativo
                     ? 'border-sangue bg-sangue/15 text-white shadow-[0_0_24px_rgba(255,42,42,0.35)]'
                     : 'border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25'
                 }`}
               >
                 {nome}
-                {pago && (
-                  <span className="absolute -top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-emerald-500 px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-black">
-                    Já pagou
-                  </span>
-                )}
               </motion.button>
             )
           })}

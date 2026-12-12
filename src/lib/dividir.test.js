@@ -23,10 +23,10 @@ describe('A Conta da Desgraça', () => {
     for (const p of r.pessoas) expect([p.nome, p.valor]).toEqual([p.nome, esperado[p.nome]])
   })
 
-  it('consumos + Dori somam exatamente a fatura', () => {
+  it('consumos + pago à parte somam exatamente a fatura', () => {
     const soma = r.pessoas.reduce((s, p) => s + c(p.valor), 0)
     expect(soma).toBe(17505)
-    expect(soma + c(r.somaJaPagos)).toBe(c(jantar.totalFatura))
+    expect(soma + c(r.somaPagoAParte)).toBe(c(jantar.totalFatura))
   })
 
   it('a discriminação de cada pessoa soma o total dela', () => {

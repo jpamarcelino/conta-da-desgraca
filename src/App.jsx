@@ -17,7 +17,7 @@ const normalizar = (s) =>
 
 export default function App() {
   const conta = useMemo(() => dividir(jantar), [])
-  const nomes = useMemo(() => [...jantar.participantes, ...jantar.jaPagos.map((p) => p.nome)], [])
+  const nomes = jantar.participantes
 
   // Link direto: …/#ulisses já vem com o nome escolhido.
   const [escolhido, setEscolhido] = useState(() => {
@@ -30,7 +30,6 @@ export default function App() {
   const [abanao, setAbanao] = useState(0)
 
   const pessoa = conta.pessoas.find((p) => p.nome === escolhido)
-  const jaPago = jantar.jaPagos.find((p) => p.nome === escolhido)
 
   const comecar = () => {
     setRonda((r) => r + 1)
@@ -38,10 +37,10 @@ export default function App() {
   }
   const paraContador = useCallback(() => setFase('contador'), [])
   const rebentar = useCallback(() => {
-    particulas.current?.explodir(jaPago ? 0.5 : 1)
+    particulas.current?.explodir(1)
     setAbanao((a) => a + 1)
     setFase('revelacao')
-  }, [jaPago])
+  }, [])
 
   if (conta.erros.length) {
     return (
@@ -73,7 +72,6 @@ export default function App() {
             <Inicio
               key="inicio"
               nomes={nomes}
-              jaPagos={jantar.jaPagos}
               escolhido={escolhido}
               onEscolher={setEscolhido}
               onComecar={comecar}
@@ -86,8 +84,7 @@ export default function App() {
           {fase === 'contador' && (
             <Contador
               key={`c${ronda}`}
-              alvo={pessoa ? pessoa.valor : 0}
-              desde={jaPago ? conta.totalFatura : 0}
+              alvo={pessoa.valor}
               onFim={rebentar}
             />
           )}
@@ -97,7 +94,6 @@ export default function App() {
               jantar={jantar}
               conta={conta}
               pessoa={pessoa}
-              jaPago={jaPago}
               onRepetir={comecar}
               onTrocar={() => setFase('inicio')}
             />
