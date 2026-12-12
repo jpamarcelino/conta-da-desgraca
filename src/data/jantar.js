@@ -41,7 +41,7 @@ export const jantar = {
   // Consumos. Use `quotas` para dividir um total por pesos,
   // ou `valores` para valores exatos por pessoa.
   consumos: [
-    { item: 'Pão', categoria: 'comida', total: 5, quotas: iguais(OITO) },
+    { item: 'Pão', categoria: 'comida', total: 5, quotas: iguais(OITO.filter((n) => n !== 'Cardosa')) },
     { item: 'Chouriça e queijos', categoria: 'comida', total: 17.5, quotas: iguais(['Marce', 'Ulisses', 'Zé', 'Chico', 'Mafalda']) },
     { item: 'Pica-pau', categoria: 'comida', valores: { Chico: 5, Marce: 2.5, Zé: 2.5 } },
     { item: 'Hambúrguer', categoria: 'comida', valores: { Mafalda: 8.5, Ulisses: 8.5, André: 8.5 } },
@@ -69,7 +69,7 @@ export const jantar = {
     Chico:
       'Chouriça, queijos, cervejas, shots e matrecos. Fizeste o pacote completo da boémia — se houvesse cartão de cliente, o próximo jantar já era por conta da casa.',
     Cardosa:
-      'Cerveja, shots e aguardente. Zero comida, tirando o pão. Uma dieta líquida com consequências bem sólidas.',
+      'Cerveja, shots e aguardente. Zero comida, nem uma fatia de pão. Uma dieta líquida com consequências bem sólidas.',
     André:
       'Um hambúrguer e uma Pedras Sabores. Saíste quase ileso — a tua carteira agradece, os teus amigos desconfiam.',
     Mafalda:
