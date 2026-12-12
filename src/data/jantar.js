@@ -14,8 +14,8 @@ const QUOTAS_ALCOOL = { Marce: 1, Zé: 1, Ulisses: 1, Chico: 1, Cardosa: 1, Gui:
 export const jantar = {
   titulo: 'A Conta da Desgraça',
   evento: 'Jantar dos amigos',
-  // Total impresso na fatura (inclui o que já foi pago à parte).
-  totalFatura: 185.05,
+  // Total da fatura.
+  totalFatura: 175.05,
 
   // Quem pagou a fatura inteira e vai receber as transferências.
   pagador: 'Marce',
@@ -29,8 +29,6 @@ export const jantar = {
   // Ordem em que os nomes aparecem no ecrã inicial.
   participantes: OITO,
 
-  // Valores da fatura pagos à parte, fora da divisão (não aparecem na app).
-  pagoAParte: [{ descricao: 'Pica-pau pago à parte', valor: 10 }],
 
   // Categorias da discriminação (a ordem conta).
   categorias: {

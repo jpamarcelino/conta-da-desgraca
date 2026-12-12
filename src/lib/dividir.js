@@ -40,10 +40,9 @@ export function dividir(jantar) {
   })
 
   const somaConsumos = jantar.consumos.reduce((s, c) => s + totalDoConsumo(c), 0)
-  const somaPagoAParte = jantar.pagoAParte.reduce((s, p) => s + cent(p.valor), 0)
-  if (somaConsumos + somaPagoAParte !== cent(jantar.totalFatura)) {
+  if (somaConsumos !== cent(jantar.totalFatura)) {
     erros.push(
-      `Consumos (${(somaConsumos / 100).toFixed(2)} €) + pago à parte (${(somaPagoAParte / 100).toFixed(2)} €) ≠ fatura (${jantar.totalFatura.toFixed(2)} €).`,
+      `Consumos (${(somaConsumos / 100).toFixed(2)} €) ≠ fatura (${jantar.totalFatura.toFixed(2)} €).`,
     )
   }
 
@@ -78,7 +77,6 @@ export function dividir(jantar) {
     ranking,
     erros,
     somaConsumos: somaConsumos / 100,
-    somaPagoAParte: somaPagoAParte / 100,
     totalFatura: jantar.totalFatura,
     aReceber,
   }

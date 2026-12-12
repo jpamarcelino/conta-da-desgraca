@@ -7,11 +7,11 @@ Mini app para dividir a conta de um jantar com drama, suspense e humor.
 Só se mexe em **`src/data/jantar.js`**:
 
 - `totalFatura`, `pagador`, `pagamento` (MB WAY / IBAN que vão no texto copiado)
-- `participantes` e `pagoAParte` (valores da fatura já pagos fora da divisão)
+- `participantes`
 - `consumos`: cada linha tem `total` + `quotas` (divide por pesos) **ou** `valores` (valores exatos por pessoa)
 - `mensagens` de cada pessoa e frases do `suspense`
 
-A app verifica sozinha se consumos + pago à parte = fatura e mostra o erro se não baterem.
+A app verifica sozinha se a soma dos consumos = fatura e mostra o erro se não baterem.
 Os arredondamentos usam o método do maior resto: os cêntimos somam sempre o total.
 
 Se mudares os valores, atualiza também `src/lib/dividir.test.js` (os valores esperados).
