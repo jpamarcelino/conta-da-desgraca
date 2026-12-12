@@ -67,7 +67,7 @@ export const jantar = {
       'Hambúrguer, tosta, cervejas, shots, café e ainda uma Água das Pedras para fingir que és saudável. Medalha de ouro da desgraça. O pódio é teu.',
     Zé: 'Pica-pau, cerveja, shots e um café para disfarçar. Equilibrado como um Orçamento do Estado: ninguém percebe bem, mas paga-se.',
     Chico:
-      'Cinco euros de pica-pau só para ti. Não partilhaste, não perguntaste, não te arrependes. Respeitamos. Cobramos na mesma.',
+      'Chouriça, queijos, cervejas, shots e matrecos. Fizeste o pacote completo da boémia — se houvesse cartão de cliente, o próximo jantar já era por conta da casa.',
     Cardosa:
       'Cerveja, shots e aguardente. Zero comida, tirando o pão. Uma dieta líquida com consequências bem sólidas.',
     André:
