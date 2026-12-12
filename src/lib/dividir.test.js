@@ -3,14 +3,14 @@ import { jantar } from '../data/jantar.js'
 import { dividir } from './dividir.js'
 
 const esperado = {
-  Marce: 26.22,
-  Ulisses: 36.97,
-  Zé: 25.72,
-  Chico: 27.47,
-  Cardosa: 19.51,
-  André: 12.73,
-  Mafalda: 14.46,
-  Gui: 11.97,
+  Marce: 26.34,
+  Ulisses: 37.09,
+  Zé: 25.84,
+  Chico: 27.59,
+  Cardosa: 19.5,
+  André: 12.85,
+  Mafalda: 14.58,
+  Gui: 11.26,
 }
 
 describe('A Conta da Desgraça', () => {
@@ -38,5 +38,5 @@ describe('A Conta da Desgraça', () => {
     }
   })
 
-  it('o Marce recebe 148,83 € dos outros', () => expect(r.aReceber).toBe(148.83))
+  it('o Marce recebe 148,71 € dos outros', () => expect(r.aReceber).toBe(148.71))
 })

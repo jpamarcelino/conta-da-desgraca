@@ -41,7 +41,7 @@ export const jantar = {
   // Consumos. Use `quotas` para dividir um total por pesos,
   // ou `valores` para valores exatos por pessoa.
   consumos: [
-    { item: 'Pão', categoria: 'comida', total: 5, quotas: iguais(OITO.filter((n) => n !== 'Cardosa')) },
+    { item: 'Pão', categoria: 'comida', total: 5, quotas: iguais(OITO.filter((n) => n !== 'Cardosa' && n !== 'Gui')) },
     { item: 'Chouriça e queijos', categoria: 'comida', total: 17.5, quotas: iguais(['Marce', 'Ulisses', 'Zé', 'Chico', 'Mafalda']) },
     { item: 'Pica-pau', categoria: 'comida', valores: { Chico: 5, Marce: 2.5, Zé: 2.5 } },
     { item: 'Hambúrguer', categoria: 'comida', valores: { Mafalda: 8.5, Ulisses: 8.5, André: 8.5 } },
